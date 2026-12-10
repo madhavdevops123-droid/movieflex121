@@ -15,8 +15,14 @@ jobs:
 
       - name: Copy Website Files
         run: |
-          sudo mkdir -p /var/www/movieflex
-          sudo cp -r * /var/www/movieflex/
+          #sudo mkdir -p /var/www/movieflex
+          #sudo cp -r * /var/www/movieflex/
+          sudo apt update 
+          sudo apt install nginx -y
+          sudo rm  -rf  /var/www/html/*
+          sudo cp -r * /var/www/html/
+
+          /var/www/html/
 
       - name: Deployment Complete
         run: echo "Website deployed successfully"
