@@ -1,0 +1,32 @@
+name: Deploy App
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Deploy Files
+        run: |
+          rsync -av --delete ./ /apps/movieflex/
+
+      - name: Restart App
+        run: |
+          cd /apps/movieflex
+
+          pm2 delete movieflex || true
+
+          pm2 start app.js --name movieflex
+
+          pm2 save
