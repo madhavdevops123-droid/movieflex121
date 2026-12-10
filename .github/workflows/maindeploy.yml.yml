@@ -1,4 +1,4 @@
-name: Deploy App
+name: Deploy Website
 
 on:
   push:
@@ -10,23 +10,13 @@ jobs:
     runs-on: self-hosted
 
     steps:
-
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Install Dependencies
-        run: npm install
-
-      - name: Deploy Files
+      - name: Copy Website Files
         run: |
-          rsync -av --delete ./ /apps/movieflex/
+          sudo mkdir -p /var/www/movieflex
+          sudo cp -r * /var/www/movieflex/
 
-      - name: Restart App
-        run: |
-          cd /apps/movieflex
-
-          pm2 delete movieflex || true
-
-          pm2 start app.js --name movieflex
-
-          pm2 save
+      - name: Deployment Complete
+        run: echo "Website deployed successfully"
